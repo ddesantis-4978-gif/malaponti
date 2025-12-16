@@ -2,19 +2,23 @@
 
 ## Indice
 1. [Cos'è un Thread?](#cosè-un-thread)
-2. [Thread vs Processo](#thread-vs-processo)
-3. [Creare Thread in Java](#creare-thread-in-java)
-4. [Ciclo di Vita del Thread](#ciclo-di-vita-del-thread)
-5. [Coordinazione con join()](#coordinazione-con-join)
-6. [Analogie con la Vita Reale](#analogie-con-la-vita-reale)
-7. [FAQ e Misconceptions](#faq-e-misconceptions)
-8. [Checklist di Comprensione](#checklist-di-comprensione)
+2. [Come Java Gestisce i Thread](#come-java-gestisce-i-thread)
+3. [Cos'è Runnable?](#cosè-runnable)
+4. [Thread vs Processo](#thread-vs-processo)
+5. [Creare Thread in Java](#creare-thread-in-java)
+6. [Ciclo di Vita del Thread](#ciclo-di-vita-del-thread)
+7. [Coordinazione con join()](#coordinazione-con-join)
+8. [Analogie con la Vita Reale](#analogie-con-la-vita-reale)
+9. [FAQ e Misconceptions](#faq-e-misconceptions)
+10. [Checklist di Comprensione](#checklist-di-comprensione)
 
 ---
 
 ## Cos'è un Thread?
 
 Un **thread** è la più piccola unità di esecuzione schedulabile dal sistema operativo. Puoi pensarlo come un "flusso di esecuzione" all'interno di un programma.
+
+In parole semplici: **un thread è un lavoratore che esegue istruzioni**. Ogni programma Java ha almeno un thread (il "main thread") che parte quando lanci l'applicazione.
 
 ```
 ╔═══════════════════════════════════════════════════════════╗
@@ -45,6 +49,353 @@ PC = Program Counter (puntatore all'istruzione corrente)
 - **Heap**: tutti gli oggetti
 - **Codice**: le classi del programma
 - **Risorse**: file aperti, connessioni
+
+---
+
+## Come Java Gestisce i Thread
+
+### Il Modello di Threading di Java
+
+Java utilizza **thread nativi** (dal Java 1.2 in poi), il che significa che ogni thread Java corrisponde a un thread del sistema operativo.
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           LA TUA APPLICAZIONE JAVA                       │
+│                                                                          │
+│    new Thread(() -> {...}).start()                                       │
+│                    │                                                     │
+│                    ▼                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                              JVM (Java Virtual Machine)                  │
+│                                                                          │
+│    ┌──────────────────────────────────────────────────────────────┐     │
+│    │  Thread Scheduler della JVM                                   │     │
+│    │  • Richiede al SO di creare un thread nativo                 │     │
+│    │  • Gestisce la mappatura Thread Java ↔ Thread nativo         │     │
+│    │  • NON decide quando eseguire (lo fa il SO)                  │     │
+│    └──────────────────────────────────────────────────────────────┘     │
+│                    │                                                     │
+│                    ▼                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                         SISTEMA OPERATIVO                                │
+│                                                                          │
+│    ┌──────────────────────────────────────────────────────────────┐     │
+│    │  Scheduler del SO (Linux, Windows, macOS)                    │     │
+│    │  • Decide QUALE thread eseguire                              │     │
+│    │  • Decide QUANDO fare context switch                         │     │
+│    │  • Assegna thread alle CPU disponibili                       │     │
+│    └──────────────────────────────────────────────────────────────┘     │
+│                    │                                                     │
+│                    ▼                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                              HARDWARE (CPU)                              │
+│                                                                          │
+│         Core 1              Core 2              Core 3              ...  │
+│       ┌────────┐          ┌────────┐          ┌────────┐                │
+│       │Thread A│          │Thread B│          │Thread C│                │
+│       └────────┘          └────────┘          └────────┘                │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Cosa Succede Quando Chiami start()
+
+```java
+Thread t = new Thread(() -> System.out.println("Ciao!"));
+t.start();  // Cosa succede qui dentro?
+```
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     SEQUENZA DI EVENTI: t.start()                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  1. JAVA: Verifica che il thread sia in stato NEW                        │
+│           (se già avviato → IllegalThreadStateException)                 │
+│                    │                                                     │
+│                    ▼                                                     │
+│  2. JVM: Chiama il metodo nativo start0()                                │
+│           (codice C/C++ dentro la JVM)                                   │
+│                    │                                                     │
+│                    ▼                                                     │
+│  3. JVM NATIVA: Richiede al SO di creare un nuovo thread                 │
+│           Linux: pthread_create()                                        │
+│           Windows: CreateThread()                                        │
+│                    │                                                     │
+│                    ▼                                                     │
+│  4. SO: Alloca risorse per il nuovo thread:                              │
+│           • Stack (~1MB di memoria)                                      │
+│           • Struttura dati per gestire il thread                         │
+│           • Aggiunge il thread alla coda di scheduling                   │
+│                    │                                                     │
+│                    ▼                                                     │
+│  5. SO: Quando lo scheduler lo decide, assegna il thread a una CPU       │
+│                    │                                                     │
+│                    ▼                                                     │
+│  6. CPU: Inizia a eseguire il metodo run() del thread                    │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Il Time Slicing (Condivisione del Tempo)
+
+Con più thread che CPU, il sistema operativo usa il **time slicing**: ogni thread riceve una "fetta" di tempo CPU, poi viene sospeso per far spazio agli altri.
+
+```
+                          TEMPO →
+    ┌────────────────────────────────────────────────────────────┐
+    │                     CPU con 1 CORE                          │
+    ├────────────────────────────────────────────────────────────┤
+    │                                                             │
+    │  Thread 1: ████░░░░████░░░░████░░░░                        │
+    │  Thread 2: ░░░░████░░░░████░░░░████                        │
+    │                                                             │
+    │            │←──→│                                           │
+    │          Time Slice                                         │
+    │          (~10-100ms)                                        │
+    │                                                             │
+    │  ████ = in esecuzione    ░░░░ = in attesa                  │
+    └────────────────────────────────────────────────────────────┘
+
+    ┌────────────────────────────────────────────────────────────┐
+    │                     CPU con 2 CORE                          │
+    ├────────────────────────────────────────────────────────────┤
+    │                                                             │
+    │  Core 1 → Thread 1: ████████████████████████               │
+    │  Core 2 → Thread 2: ████████████████████████               │
+    │                                                             │
+    │  Con 2 thread e 2 core → parallelismo REALE!               │
+    └────────────────────────────────────────────────────────────┘
+```
+
+### Perché Non Puoi Prevedere l'Ordine di Esecuzione
+
+Lo **scheduler del sistema operativo** decide quando ogni thread viene eseguito. Questo dipende da:
+- Carico del sistema
+- Priorità dei processi
+- Numero di CPU disponibili
+- Algoritmo di scheduling del SO
+
+```java
+// Questo codice può stampare in QUALSIASI ordine!
+Thread t1 = new Thread(() -> System.out.println("A"));
+Thread t2 = new Thread(() -> System.out.println("B"));
+Thread t3 = new Thread(() -> System.out.println("C"));
+
+t1.start();
+t2.start();
+t3.start();
+
+// Output possibili: ABC, ACB, BAC, BCA, CAB, CBA (tutti validi!)
+```
+
+### Costo di Creazione di un Thread
+
+Creare un thread non è gratis:
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    COSTO DI new Thread().start()                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  • MEMORIA: ~1 MB per lo stack (configurabile con -Xss)                 │
+│                                                                          │
+│  • TEMPO: ~0.1-1 ms per creazione                                       │
+│                                                                          │
+│  • OVERHEAD SO: strutture dati kernel, context switching                │
+│                                                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Per questo motivo, in applicazioni reali si usano:                     │
+│                                                                          │
+│  → Thread Pool (riutilizzo dei thread) - vedi Modulo 3                  │
+│  → Virtual Threads (Java 21+) - molto più leggeri                       │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Cos'è Runnable?
+
+### Definizione
+
+`Runnable` è un'**interfaccia funzionale** di Java che rappresenta un **compito da eseguire**. Non è un thread, ma **le istruzioni che un thread deve eseguire**.
+
+```java
+// Definizione dell'interfaccia Runnable (nel package java.lang)
+@FunctionalInterface
+public interface Runnable {
+    void run();  // Un solo metodo: il codice da eseguire
+}
+```
+
+### L'Analogia: Ricetta vs Cuoco
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         RUNNABLE vs THREAD                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│   RUNNABLE = LA RICETTA                    THREAD = IL CUOCO            │
+│   ┌─────────────────────┐                  ┌─────────────────────┐      │
+│   │ 📋 Ricetta Torta    │                  │ 👨‍🍳 Cuoco Mario     │      │
+│   │                     │                  │                     │      │
+│   │ 1. Mescola farina   │   ───────►      │ Esegue le istruzioni│      │
+│   │ 2. Aggiungi uova    │   (il cuoco     │ della ricetta       │      │
+│   │ 3. Cuoci a 180°     │    segue la     │                     │      │
+│   │                     │    ricetta)     │                     │      │
+│   └─────────────────────┘                  └─────────────────────┘      │
+│                                                                          │
+│   • La ricetta non cucina da sola         • Il cuoco esegue             │
+│   • È solo un insieme di istruzioni       • È chi fa il lavoro          │
+│   • Può essere data a qualsiasi cuoco     • Può eseguire qualsiasi      │
+│                                             ricetta                      │
+│                                                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│   IN JAVA:                                                               │
+│                                                                          │
+│   Runnable ricetta = () -> {              Thread cuoco = new Thread(    │
+│       System.out.println("Mescola");            ricetta  // ← la ricetta│
+│       System.out.println("Cuoci");        );                             │
+│   };                                      cuoco.start(); // inizia!     │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Perché Separare Runnable da Thread?
+
+La separazione tra **cosa fare** (Runnable) e **chi lo fa** (Thread) è un principio fondamentale:
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│              SEPARAZIONE DELLE RESPONSABILITÀ                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│   SENZA SEPARAZIONE (extends Thread):                                    │
+│   ┌─────────────────────────────────┐                                   │
+│   │ class MioThread extends Thread  │                                   │
+│   │                                 │  ← La classe È un thread          │
+│   │   void run() { ... }            │  ← E contiene anche il codice     │
+│   │                                 │                                   │
+│   └─────────────────────────────────┘                                   │
+│   Problemi:                                                              │
+│   ✗ Non puoi estendere altre classi (Java: singola ereditarietà)        │
+│   ✗ Accoppiamento forte tra task e esecutore                            │
+│   ✗ Non riutilizzabile con thread pool                                  │
+│                                                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│   CON SEPARAZIONE (implements Runnable):                                 │
+│   ┌──────────────────────┐    ┌──────────────────────┐                  │
+│   │ class MioTask        │    │ Thread               │                  │
+│   │ implements Runnable  │    │                      │                  │
+│   │                      │───►│ new Thread(mioTask)  │                  │
+│   │   void run() {...}   │    │                      │                  │
+│   └──────────────────────┘    └──────────────────────┘                  │
+│                                        │                                 │
+│   Lo stesso task può essere eseguito:  ▼                                │
+│   ┌──────────────────────────────────────────────────────────┐          │
+│   │ • Da un Thread diretto: new Thread(task).start()         │          │
+│   │ • Da un ThreadPool: executor.submit(task)                │          │
+│   │ • Da un ForkJoinPool: pool.execute(task)                 │          │
+│   │ • Manualmente: task.run() (nello stesso thread)          │          │
+│   └──────────────────────────────────────────────────────────┘          │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### I Tre Modi per Creare un Runnable
+
+```java
+// 1. CLASSE DEDICATA (utile per task complessi con stato)
+class DownloadTask implements Runnable {
+    private String url;
+
+    public DownloadTask(String url) {
+        this.url = url;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("Scaricando: " + url);
+        // ... logica di download
+    }
+}
+Runnable task1 = new DownloadTask("http://esempio.com/file.zip");
+
+// 2. CLASSE ANONIMA (utile per task usa-e-getta)
+Runnable task2 = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Task anonimo in esecuzione");
+    }
+};
+
+// 3. LAMBDA (il più conciso, preferito in Java moderno)
+Runnable task3 = () -> System.out.println("Task lambda in esecuzione");
+
+// Lambda multi-linea
+Runnable task4 = () -> {
+    System.out.println("Inizio task");
+    // ... altre istruzioni
+    System.out.println("Fine task");
+};
+```
+
+### Runnable NON Restituisce Valori
+
+`Runnable` ha un metodo `void run()` - non può restituire risultati.
+
+```java
+Runnable task = () -> {
+    int risultato = 42;  // Calcolato ma...
+    // ...come lo restituisco? Non posso!
+};
+```
+
+Per restituire valori, usa **Callable<T>** (vedi Modulo 3):
+
+```java
+Callable<Integer> task = () -> {
+    return 42;  // Ora posso restituire!
+};
+Future<Integer> futuro = executor.submit(task);
+int risultato = futuro.get();  // Ottiene 42
+```
+
+### Schema Riassuntivo
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    QUANDO USARE COSA                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  ┌─────────────────────────────────────────────────────────────┐        │
+│  │                       RUNNABLE                               │        │
+│  │  • Task senza valore di ritorno                             │        │
+│  │  • "Fai questo lavoro"                                      │        │
+│  │  • Esempio: stampare, salvare file, inviare email           │        │
+│  └─────────────────────────────────────────────────────────────┘        │
+│                              │                                           │
+│                              ▼                                           │
+│  ┌─────────────────────────────────────────────────────────────┐        │
+│  │                        THREAD                                │        │
+│  │  • Esecutore del Runnable                                   │        │
+│  │  • "Sono io che faccio il lavoro"                           │        │
+│  │  • Risorsa del sistema operativo                            │        │
+│  └─────────────────────────────────────────────────────────────┘        │
+│                              │                                           │
+│                              ▼                                           │
+│  ┌─────────────────────────────────────────────────────────────┐        │
+│  │                       CALLABLE                               │        │
+│  │  • Task CON valore di ritorno (vedi Modulo 3)               │        │
+│  │  • "Fai questo lavoro e dammi il risultato"                 │        │
+│  │  • Esempio: calcolare, scaricare dati, query database       │        │
+│  └─────────────────────────────────────────────────────────────┘        │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
