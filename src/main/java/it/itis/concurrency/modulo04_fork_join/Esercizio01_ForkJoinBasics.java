@@ -15,6 +15,24 @@ import java.util.Arrays;
  * │ • Conoscere: ricorsione e algoritmi divide-et-impera                    │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                    COME ESEGUIRE / COSA FARE / VERIFICARE                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ESECUZIONE: Da IDE (clicca ▶) o Maven:                                  ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo04_fork_join.Esercizio01_ForkJoinBasics"
+ * ║                                                                           ║
+ * ║  STEPS:                                                                   ║
+ * ║  1. Leggi teoria su RecursiveTask vs RecursiveAction                     ║
+ * ║  2. Completa SommaArrayTask (1A) - fork()/join() per somma parallela     ║
+ * ║  3. Completa TrasformaArrayAction (1B) - senza valore di ritorno         ║
+ * ║  4. Sperimenta con soglie diverse (1C) - trova quella ottimale           ║
+ * ║                                                                           ║
+ * ║  VERIFICA:                                                                ║
+ * ║  ✓ 1A: Somma parallela = somma sequenziale, speedup > 1x                 ║
+ * ║  ✓ 1B: Array trasformato correttamente (ogni elem * 2)                   ║
+ * ║  ✓ 1C: Soglia ~1000-5000 solitamente ottimale per array grandi           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: RecursiveTask - Somma Array ===                  │

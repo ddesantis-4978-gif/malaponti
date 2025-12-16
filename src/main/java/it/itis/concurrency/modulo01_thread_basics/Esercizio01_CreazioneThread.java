@@ -11,6 +11,70 @@ package it.itis.concurrency.modulo01_thread_basics;
  * │ • Nessun esercizio precedente richiesto (questo è il primo!)            │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale (nella cartella del progetto)                     ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  1. Compila:                                                              ║
+ * ║     javac -d target src/main/java/it/itis/concurrency/modulo01_thread_basics/Esercizio01_CreazioneThread.java
+ * ║                                                                           ║
+ * ║  2. Esegui:                                                               ║
+ * ║     java -cp target it.itis.concurrency.modulo01_thread_basics.Esercizio01_CreazioneThread
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo01_thread_basics.Esercizio01_CreazioneThread"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE (IntelliJ, Eclipse, VS Code)                            ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  1. Apri questo file                                                      ║
+ * ║  2. Clicca sulla freccia verde ▶ accanto a "public static void main"     ║
+ * ║  3. Oppure: tasto destro sul file → "Run"                                 ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria sotto e capisci cosa fa Thread.start()           ║
+ * ║                                                                           ║
+ * ║  STEP 2: Trova i blocchi "// --- SCRIVI IL TUO CODICE QUI ---"            ║
+ * ║          Ci sono 3 esercizi (1A, 1B, 1C) da completare                    ║
+ * ║                                                                           ║
+ * ║  STEP 3: Per ogni esercizio:                                              ║
+ * ║          a) Leggi la descrizione e l'esempio di output                    ║
+ * ║          b) Scrivi il codice seguendo i TODO                              ║
+ * ║          c) Esegui il main per verificare                                 ║
+ * ║                                                                           ║
+ * ║  STEP 4: Confronta il tuo output con l'OUTPUT ATTESO più sotto            ║
+ * ║                                                                           ║
+ * ║  STEP 5: Se l'output è corretto, passa all'esercizio successivo!          ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1A CORRETTO se:                                              ║
+ * ║    - Stampa i numeri da 1 a 5 con delay                                   ║
+ * ║    - Stampa "Completato!" alla fine                                       ║
+ * ║    - getConteggioAttuale() restituisce 5                                  ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1B CORRETTO se:                                              ║
+ * ║    - getRisultato() restituisce 5050 (somma 1-100)                        ║
+ * ║    - isCompletato() restituisce true                                      ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1C CORRETTO se:                                              ║
+ * ║    - Stampa "[Alfa-XX] Esecuzione #1/2/3"                                 ║
+ * ║    - Stampa "[Beta-YY] Esecuzione #1/2/3"                                 ║
+ * ║    - L'ordine può variare (è normale!)                                    ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Comprendere come creare thread in Java estendendo la classe Thread.
  *

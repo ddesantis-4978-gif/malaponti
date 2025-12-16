@@ -15,6 +15,66 @@ import java.util.List;
  * │ • Conoscere: synchronized, wait(), notify()                             │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo01_thread_basics/Esercizio04_JoinECoordinazione.java
+ * ║  java -cp target it.itis.concurrency.modulo01_thread_basics.Esercizio04_JoinECoordinazione
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo01_thread_basics.Esercizio04_JoinECoordinazione"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria su join() e i pattern Fork-Join                 ║
+ * ║                                                                           ║
+ * ║  STEP 2: Completa SommaParallela (4A)                                     ║
+ * ║          → Avvia 2 thread, usa join() per aspettarli, somma risultati    ║
+ * ║                                                                           ║
+ * ║  STEP 3: Completa Pipeline (4B)                                           ║
+ * ║          → Esegui 3 operazioni in sequenza: *2, +10, ^2                   ║
+ * ║          → Ogni thread deve aspettare il precedente con join()           ║
+ * ║                                                                           ║
+ * ║  STEP 4: Completa JoinConTimeout (4C)                                     ║
+ * ║          → Usa join(timeout) per non aspettare indefinitamente           ║
+ * ║                                                                           ║
+ * ║  STEP 5: Completa BarrieraManuale (4D)                                    ║
+ * ║          → Tutti i thread aspettano finché tutti non sono arrivati       ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4A CORRETTO se:                                              ║
+ * ║    - Somma calcolata = 500500 (somma 1-1000)                              ║
+ * ║    - Output: "Corretto: true"                                             ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4B CORRETTO se:                                              ║
+ * ║    - Risultato pipeline = 400                                             ║
+ * ║    - Calcolo: 5 * 2 = 10, poi 10 + 10 = 20, poi 20² = 400                ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4C CORRETTO se:                                              ║
+ * ║    - "Completati in tempo: 2 su 3"                                        ║
+ * ║    - Task-0 e Task-1 completano, Task-2 va in timeout                    ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4D CORRETTO se:                                              ║
+ * ║    - Tutti i worker aspettano alla barriera                               ║
+ * ║    - Tutti proseguono INSIEME dopo che l'ultimo arriva                   ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Comprendere come coordinare l'esecuzione di più thread usando join().
  *

@@ -12,6 +12,59 @@ package it.itis.concurrency.modulo02_sincronizzazione;
  * │ • Questo è il primo esercizio del Modulo 2                              │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo02_sincronizzazione/Esercizio01_RaceCondition.java
+ * ║  java -cp target it.itis.concurrency.modulo02_sincronizzazione.Esercizio01_RaceCondition
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo02_sincronizzazione.Esercizio01_RaceCondition"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria su cosa sono le Race Condition                   ║
+ * ║                                                                           ║
+ * ║  STEP 2: Esegui il main SENZA modificare nulla                            ║
+ * ║          → Osserva che il risultato è diverso ad ogni esecuzione!        ║
+ * ║          → Esegui 3-4 volte per vedere la variabilità                    ║
+ * ║                                                                           ║
+ * ║  STEP 3: Analizza PERCHÉ succede leggendo il codice                       ║
+ * ║          → contatore++ non è un'operazione atomica!                      ║
+ * ║                                                                           ║
+ * ║  STEP 4: Completa gli esercizi 1B e 1C per vedere altre race condition    ║
+ * ║                                                                           ║
+ * ║  STEP 5: Nel prossimo esercizio imparerai a RISOLVERE questi problemi    ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1A: Il valore finale NON è 20000 - questa è la race!        ║
+ * ║    → Varia ogni volta (es: 17423, 18901, 19234...)                       ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1B: Vedi "Inizializzazioni multiple: true"                  ║
+ * ║    → Il singleton viene inizializzato più volte (errore!)                ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 1C: Il saldo può diventare NEGATIVO                          ║
+ * ║    → Impossibile in un sistema corretto!                                 ║
+ * ║                                                                           ║
+ * ║  NOTA: Questi "errori" sono INTENZIONALI per mostrarti il problema       ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: Race Condition su Contatore ===                  │

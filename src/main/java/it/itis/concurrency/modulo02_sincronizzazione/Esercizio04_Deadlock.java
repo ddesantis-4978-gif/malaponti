@@ -16,6 +16,65 @@ import java.util.concurrent.TimeUnit;
  * │ • Conoscere: perché serve la sincronizzazione                           │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo02_sincronizzazione/Esercizio04_Deadlock.java
+ * ║  java -cp target it.itis.concurrency.modulo02_sincronizzazione.Esercizio04_Deadlock
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo02_sincronizzazione.Esercizio04_Deadlock"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ║  ⚠️  ATTENZIONE: L'esercizio 4A causa un DEADLOCK intenzionale!          ║
+ * ║      Usa Ctrl+C per interrompere se si blocca                            ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria sulle 4 condizioni necessarie per un deadlock   ║
+ * ║                                                                           ║
+ * ║  STEP 2: Esegui EsempioDeadlock (4A) - OSSERVA il blocco!                ║
+ * ║          → Il programma si ferma - usa Ctrl+C per uscire                 ║
+ * ║          → Capisci PERCHÉ si blocca analizzando il codice                ║
+ * ║                                                                           ║
+ * ║  STEP 3: Completa PrevienDeadlockOrdinamento (4B)                         ║
+ * ║          → Acquisisci SEMPRE i lock nello stesso ordine                  ║
+ * ║                                                                           ║
+ * ║  STEP 4: Completa PrevienDeadlockTryLock (4C)                             ║
+ * ║          → Usa tryLock con timeout per evitare blocchi infiniti          ║
+ * ║          → Se fallisce, rilascia tutto e riprova                         ║
+ * ║                                                                           ║
+ * ║  STEP 5: Verifica che 4B e 4C completano senza bloccarsi                 ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4A: Si BLOCCA - questo è il comportamento atteso!           ║
+ * ║    → Dimostra cosa succede con deadlock                                  ║
+ * ║    → Usa Ctrl+C per terminare                                            ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4B CORRETTO se:                                              ║
+ * ║    - Tutti i thread completano                                           ║
+ * ║    - "NESSUN DEADLOCK - tutti completano!"                               ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 4C CORRETTO se:                                              ║
+ * ║    - I thread che falliscono tryLock riprovano                           ║
+ * ║    - Alla fine tutti completano                                          ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 4A: Deadlock Intenzionale ===                        │

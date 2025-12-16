@@ -16,6 +16,31 @@ import java.util.List;
  * │ • Questo è il primo esercizio del Modulo 3                              │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  Da terminale: javac + java oppure Maven oppure IDE (clicca ▶ su main)   ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo03_executor.Esercizio01_ExecutorService"
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  STEP 1: Leggi la teoria su ExecutorService vs Thread manuali             ║
+ * ║  STEP 2: Completa FixedThreadPool (1A) - crea pool e invia task          ║
+ * ║  STEP 3: Completa SingleThreadExecutor (1B) - task in ordine             ║
+ * ║  STEP 4: Completa CachedThreadPool (1C) - pool dinamico                  ║
+ * ║  STEP 5: IMPORTANTE: chiama sempre shutdown() alla fine!                 ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ✓ 1A: Vedi "pool-1-thread-X" dove X è tra 1-3 (thread riutilizzati)     ║
+ * ║  ✓ 1B: Tutti i task eseguiti da "pool-2-thread-1" (sempre lo stesso)     ║
+ * ║  ✓ 1C: Thread creati dinamicamente in base al carico                     ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: FixedThreadPool ===                              │

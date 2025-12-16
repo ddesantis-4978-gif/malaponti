@@ -15,6 +15,26 @@ import java.util.function.*;
  * │ • Conoscere: functional interfaces (Supplier, Function, Consumer)       │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                    COME ESEGUIRE / COSA FARE / VERIFICARE                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ESECUZIONE: Da IDE (clicca ▶) o Maven:                                  ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo05_completable_future.Esercizio01_CompletableFutureBasics"
+ * ║                                                                           ║
+ * ║  STEPS:                                                                   ║
+ * ║  1. Leggi teoria su CompletableFuture vs Future                          ║
+ * ║  2. Completa supplyAsync (1A) - crea future con valore                   ║
+ * ║  3. Completa thenApply (1B) - trasforma risultato                        ║
+ * ║  4. Completa thenCompose (1C) - concatena futures                        ║
+ * ║  5. Completa thenAccept/thenRun (1D) - azioni finali                     ║
+ * ║                                                                           ║
+ * ║  VERIFICA:                                                                ║
+ * ║  ✓ 1A: supplyAsync restituisce "Hello from async!"                       ║
+ * ║  ✓ 1B: Trasformazione "hello" -> "HELLO" -> "HELLO!!!"                   ║
+ * ║  ✓ 1C: Concatenazione getUserId -> getUserName funziona                  ║
+ * ║  ✓ 1D: thenAccept stampa, thenRun esegue senza parametri                 ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: Creazione Base ===                               │

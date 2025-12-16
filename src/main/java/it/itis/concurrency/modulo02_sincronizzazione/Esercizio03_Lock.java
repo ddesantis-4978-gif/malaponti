@@ -19,6 +19,62 @@ import java.util.concurrent.TimeUnit;
  * │ • Sapere quando synchronized non è sufficiente                          │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo02_sincronizzazione/Esercizio03_Lock.java
+ * ║  java -cp target it.itis.concurrency.modulo02_sincronizzazione.Esercizio03_Lock
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo02_sincronizzazione.Esercizio03_Lock"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria su Lock vs synchronized                          ║
+ * ║                                                                           ║
+ * ║  STEP 2: Completa ContatoreConLock (3A)                                   ║
+ * ║          → Usa lock.lock() e lock.unlock() nel pattern try-finally       ║
+ * ║                                                                           ║
+ * ║  STEP 3: Completa TryLockDemo (3B)                                        ║
+ * ║          → Usa tryLock(timeout, TimeUnit) per evitare blocchi infiniti   ║
+ * ║                                                                           ║
+ * ║  STEP 4: Completa ReadWriteLockDemo (3C)                                  ║
+ * ║          → Usa readLock per letture parallele                            ║
+ * ║          → Usa writeLock per scritture esclusive                         ║
+ * ║                                                                           ║
+ * ║  STEP 5: Analizza ConditionDemo (3D) - producer/consumer pattern         ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3A CORRETTO se: Valore finale = 20000                        ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3B CORRETTO se:                                              ║
+ * ║    - Thread-1 acquisisce il lock                                         ║
+ * ║    - Thread-2 va in timeout (non blocca indefinitamente)                 ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3C CORRETTO se:                                              ║
+ * ║    - I Reader leggono in PARALLELO (stesso timestamp)                    ║
+ * ║    - Il Writer scrive in modo ESCLUSIVO                                  ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3D CORRETTO se:                                              ║
+ * ║    - Consumer aspetta, Producer produce, Consumer riceve                 ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 3A: Contatore con ReentrantLock ===                  │

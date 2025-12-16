@@ -8,6 +8,12 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 6 - ESERCIZIO 4: Il Problema del Barbiere Addormentato
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio04_Barbiere"
+ * ║  STEPS: 1) Implementa barbiere con Semaphore  2) Gestisci sala d'attesa
+ * ║  VERIFICA: ✓ Barbiere dorme se nessun cliente  ✓ Clienti aspettano o vanno via
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Implementare il classico problema del barbiere addormentato.
  *

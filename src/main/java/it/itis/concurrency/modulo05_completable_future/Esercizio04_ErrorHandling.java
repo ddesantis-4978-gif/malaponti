@@ -8,6 +8,12 @@ import java.util.function.*;
  * MODULO 5 - ESERCIZIO 4: Gestione Errori in CompletableFuture
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio04_ErrorHandling"
+ * ║  STEPS: 1) Usa exceptionally per fallback  2) Usa handle per entrambi i casi
+ * ║  VERIFICA: ✓ exceptionally fornisce valore default  ✓ handle gestisce successo/errore
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Padroneggiare le tecniche di error handling in pipeline asincrone.
  *

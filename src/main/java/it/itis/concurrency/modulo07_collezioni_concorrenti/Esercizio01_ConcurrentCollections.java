@@ -17,6 +17,25 @@ import java.util.concurrent.atomic.AtomicInteger;
  * │ • Questo è il MODULO FINALE del corso!                                  │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                    COME ESEGUIRE / COSA FARE / VERIFICARE                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ESECUZIONE: Da IDE (clicca ▶) o Maven:                                  ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo07_collezioni_concorrenti.Esercizio01_ConcurrentCollections"
+ * ║                                                                           ║
+ * ║  STEPS:                                                                   ║
+ * ║  1. Osserva fallimento HashMap vs successo ConcurrentHashMap (1A)        ║
+ * ║  2. Completa operazioni atomiche (1B) - putIfAbsent, computeIfAbsent     ║
+ * ║  3. Testa CopyOnWriteArrayList (1C) - iterazione sicura                  ║
+ * ║  4. Usa BlockingQueue (1D) - ArrayBlockingQueue, PriorityBlockingQueue   ║
+ * ║                                                                           ║
+ * ║  VERIFICA:                                                                ║
+ * ║  ✓ 1A: HashMap fallisce, ConcurrentHashMap funziona                      ║
+ * ║  ✓ 1B: Operazioni atomiche senza race condition                          ║
+ * ║  ✓ 1C: Nessun ConcurrentModificationException                            ║
+ * ║  ✓ 1D: BlockingQueue bloccante e thread-safe                             ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: HashMap vs ConcurrentHashMap ===                 │

@@ -12,6 +12,62 @@ package it.itis.concurrency.modulo01_thread_basics;
  * │ • Conoscere: interfacce Java e lambda expressions                       │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale (nella cartella del progetto)                     ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  1. Compila:                                                              ║
+ * ║     javac -d target src/main/java/it/itis/concurrency/modulo01_thread_basics/Esercizio02_Runnable.java
+ * ║                                                                           ║
+ * ║  2. Esegui:                                                               ║
+ * ║     java -cp target it.itis.concurrency.modulo01_thread_basics.Esercizio02_Runnable
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo01_thread_basics.Esercizio02_Runnable"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE (IntelliJ, Eclipse, VS Code)                            ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  Clicca sulla freccia verde ▶ accanto al metodo main                     ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria su Runnable vs Thread                            ║
+ * ║                                                                           ║
+ * ║  STEP 2: Completa gli esercizi 2A, 2B, 2C nei blocchi TODO                ║
+ * ║                                                                           ║
+ * ║  STEP 3: L'esercizio 2D è già completo - osserva la race condition!       ║
+ * ║                                                                           ║
+ * ║  STEP 4: Esegui il main e confronta con OUTPUT ATTESO                     ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2A CORRETTO se:                                              ║
+ * ║    - Stampa "[Stampatore-1] #1: Hello World" (3 volte)                    ║
+ * ║    - getEsecuzioniCompletate() restituisce 3                              ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2B CORRETTO se:                                              ║
+ * ║    - getMassimo() restituisce 9                                           ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2C CORRETTO se:                                              ║
+ * ║    - creaSalutatore stampa "Ciao, Mario!" 3 volte                         ║
+ * ║    - creaCountdown stampa "5... 4... 3... 2... 1... 0... Via!"            ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2D: Il contatore finale NON sarà 20000 - è normale!          ║
+ * ║    Questo dimostra la race condition (la risolverai nel Modulo 2)         ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Comprendere come creare thread implementando l'interfaccia Runnable.
  *

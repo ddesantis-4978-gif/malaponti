@@ -17,6 +17,31 @@ import java.util.concurrent.atomic.AtomicInteger;
  * │ • Ultimo esercizio del Modulo 3 - prerequisito per Modulo 4             │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  Da terminale: javac + java oppure Maven oppure IDE (clicca ▶ su main)   ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo03_executor.Esercizio04_ScheduledExecutor"
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  STEP 1: Leggi la teoria sui metodi di ScheduledExecutorService          ║
+ * ║  STEP 2: Completa schedule() (4A) - esecuzione dopo delay                ║
+ * ║  STEP 3: Completa scheduleAtFixedRate (4B) - ogni N secondi              ║
+ * ║  STEP 4: Completa scheduleWithFixedDelay (4C) - N sec dopo la fine       ║
+ * ║  STEP 5: Nota la differenza tra FixedRate e FixedDelay!                  ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ✓ 4A: Task eseguito circa 2 secondi dopo la schedulazione               ║
+ * ║  ✓ 4B: Esecuzioni ogni 1 secondo (indipendente dalla durata task)        ║
+ * ║  ✓ 4C: 1 secondo dopo la FINE del task precedente                        ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 4A: schedule() con Delay ===                         │

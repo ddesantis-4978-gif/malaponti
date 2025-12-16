@@ -15,6 +15,24 @@ import java.util.concurrent.atomic.AtomicInteger;
  * │ • Conoscere: BlockingQueue (introdotta nel Modulo 3)                    │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                    COME ESEGUIRE / COSA FARE / VERIFICARE                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ESECUZIONE: Da IDE (clicca ▶) o Maven:                                  ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo06_problemi_classici.Esercizio01_ProduttoreConsumatore"
+ * ║                                                                           ║
+ * ║  STEPS:                                                                   ║
+ * ║  1. Leggi teoria sul problema Produttore-Consumatore                     ║
+ * ║  2. Completa BufferCondiviso (1A) - usa wait/notify classico             ║
+ * ║  3. Completa versione BlockingQueue (1B) - molto più semplice!           ║
+ * ║  4. Confronta le due implementazioni                                     ║
+ * ║                                                                           ║
+ * ║  VERIFICA:                                                                ║
+ * ║  ✓ 1A: Producer attende quando buffer pieno, Consumer quando vuoto       ║
+ * ║  ✓ 1B: BlockingQueue gestisce tutto automaticamente                      ║
+ * ║  ✓ Nessun item perso, nessun deadlock                                    ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 1A: wait/notify classico ===                         │

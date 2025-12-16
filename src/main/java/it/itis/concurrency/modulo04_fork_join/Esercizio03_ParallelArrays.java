@@ -9,6 +9,12 @@ import java.util.concurrent.ThreadLocalRandom;
  * MODULO 4 - ESERCIZIO 3: Arrays Parallel Operations (Java 8+)
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio03_ParallelArrays"
+ * ║  STEPS: 1) Usa parallelSort  2) Usa parallelPrefix  3) Usa parallelSetAll
+ * ║  VERIFICA: ✓ Speedup rispetto a versione sequenziale su array grandi
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Utilizzare le operazioni parallele built-in di Java 8+ su array.
  *

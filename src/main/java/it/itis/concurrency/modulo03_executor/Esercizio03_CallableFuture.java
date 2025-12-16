@@ -15,6 +15,32 @@ import java.util.concurrent.*;
  * │ • Conoscere: Runnable (ora impariamo Callable per avere risultati)      │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  Da terminale: javac + java oppure Maven oppure IDE (clicca ▶ su main)   ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo03_executor.Esercizio03_CallableFuture"
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  STEP 1: Leggi la teoria su Callable vs Runnable                         ║
+ * ║  STEP 2: Completa Callable Base (3A) - task che restituisce valore       ║
+ * ║  STEP 3: Completa Future con Timeout (3B) - get() con tempo massimo      ║
+ * ║  STEP 4: Completa invokeAll (3C) - esegui tutti, aspetta tutti           ║
+ * ║  STEP 5: Completa invokeAny (3D) - esegui tutti, prendi il primo         ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ✓ 3A: Somma 1-100 = 5050, Fattoriale 10 = 3628800                       ║
+ * ║  ✓ 3B: Task lento lancia TimeoutException                                ║
+ * ║  ✓ 3C: invokeAll restituisce tutti i risultati                          ║
+ * ║  ✓ 3D: invokeAny restituisce solo il primo completato                   ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 3A: Callable Base ===                                │

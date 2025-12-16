@@ -15,6 +15,30 @@ import java.util.concurrent.atomic.AtomicInteger;
  * │ • Conoscere: differenza tra i tipi di pool base                         │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  Da terminale: javac + java oppure Maven oppure IDE (clicca ▶ su main)   ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo03_executor.Esercizio02_ThreadPool"
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  STEP 1: Leggi la teoria sui parametri di ThreadPoolExecutor             ║
+ * ║  STEP 2: Completa CustomThreadFactory (2A) - nomi thread personalizzati  ║
+ * ║  STEP 3: Completa Pool Configurato (2B) - core/max/queue                 ║
+ * ║  STEP 4: Completa RejectionPolicy (2C) - gestisci task rifiutati        ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║  ✓ 2A: Vedi "[MyPool-Worker-X]" invece di nomi default                   ║
+ * ║  ✓ 2B: Pool accetta task fino a coreSize + queueSize + (max-core)        ║
+ * ║  ✓ 2C: RejectedExecutionException o CallerRunsPolicy eseguono nel main   ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 2A: Custom ThreadFactory ===                         │

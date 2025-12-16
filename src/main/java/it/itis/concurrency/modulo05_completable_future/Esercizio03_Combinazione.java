@@ -9,6 +9,12 @@ import java.util.stream.*;
  * MODULO 5 - ESERCIZIO 3: Combinazione di CompletableFuture Multipli
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio03_Combinazione"
+ * ║  STEPS: 1) Usa thenCombine per unire due CF  2) Usa allOf/anyOf per multipli
+ * ║  VERIFICA: ✓ thenCombine combina 2 risultati  ✓ allOf aspetta tutti  ✓ anyOf prende primo
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Combinare i risultati di più CompletableFuture.
  *

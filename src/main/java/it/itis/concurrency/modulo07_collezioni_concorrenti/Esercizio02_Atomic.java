@@ -9,6 +9,12 @@ import java.util.function.*;
  * MODULO 7 - ESERCIZIO 2: Classi Atomic
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio02_Atomic"
+ * ║  STEPS: 1) Usa AtomicInteger invece di int  2) Usa LongAdder per contatori
+ * ║  VERIFICA: ✓ Conteggio sempre corretto senza synchronized  ✓ LongAdder più veloce
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Padroneggiare le classi atomic per operazioni lock-free.
  *

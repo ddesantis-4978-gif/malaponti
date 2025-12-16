@@ -7,6 +7,12 @@ import java.util.concurrent.*;
  * MODULO 5 - ESERCIZIO 2: Composizione di CompletableFuture
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio02_Composizione"
+ * ║  STEPS: 1) Usa thenApply per trasformare  2) Usa thenCompose per concatenare
+ * ║  VERIFICA: ✓ Pipeline asincrona funziona  ✓ Risultati trasformati correttamente
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Concatenare e trasformare CompletableFuture in pipeline asincrone.
  *

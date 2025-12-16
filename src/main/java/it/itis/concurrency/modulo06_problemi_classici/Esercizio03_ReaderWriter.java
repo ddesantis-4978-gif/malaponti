@@ -9,6 +9,12 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 6 - ESERCIZIO 3: Il Problema Lettori-Scrittori
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio03_ReaderWriter"
+ * ║  STEPS: 1) Implementa con ReentrantReadWriteLock  2) Testa con più reader/writer
+ * ║  VERIFICA: ✓ Più reader leggono in parallelo  ✓ Writer ha accesso esclusivo
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Implementare il problema lettori-scrittori con diverse politiche.
  *

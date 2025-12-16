@@ -12,6 +12,60 @@ package it.itis.concurrency.modulo02_sincronizzazione;
  * │ • Conoscere: Thread Basics (start, join, sleep)                         │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo02_sincronizzazione/Esercizio02_Synchronized.java
+ * ║  java -cp target it.itis.concurrency.modulo02_sincronizzazione.Esercizio02_Synchronized
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo02_sincronizzazione.Esercizio02_Synchronized"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Leggi la teoria sui 3 modi di usare synchronized                 ║
+ * ║                                                                           ║
+ * ║  STEP 2: Completa ContatoreSicuro (2A)                                    ║
+ * ║          → Aggiungi 'synchronized' al metodo incrementa()                ║
+ * ║                                                                           ║
+ * ║  STEP 3: Completa ContoBancarioSicuro (2B)                                ║
+ * ║          → Sincronizza prelievo e deposito                               ║
+ * ║          → Usa synchronized(this) o metodi synchronized                  ║
+ * ║                                                                           ║
+ * ║  STEP 4: Analizza MonitorDiversi (2C)                                     ║
+ * ║          → Capisci quando i thread si bloccano a vicenda                 ║
+ * ║                                                                           ║
+ * ║  STEP 5: Esegui e verifica che ora i valori sono SEMPRE corretti         ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2A CORRETTO se:                                              ║
+ * ║    - Valore ottenuto = 20000 SEMPRE (non più variabile!)                 ║
+ * ║    - "Test PASSATO!"                                                      ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2B CORRETTO se:                                              ║
+ * ║    - Saldo finale = 1000.0 SEMPRE                                        ║
+ * ║    - Mai negativo                                                         ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 2C: Osserva come thread su monitor diversi sono paralleli   ║
+ * ║    mentre thread sullo stesso monitor si aspettano                       ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OUTPUT ATTESO (quando esegui il main):
  * ┌─────────────────────────────────────────────────────────────────────────┐
  * │ === Test Esercizio 2A: Contatore Sicuro ===                             │

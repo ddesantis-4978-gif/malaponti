@@ -12,6 +12,62 @@ package it.itis.concurrency.modulo01_thread_basics;
  * │ • Conoscere: synchronized, wait(), notify() (introdotti qui)            │
  * └─────────────────────────────────────────────────────────────────────────┘
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                         COME ESEGUIRE L'ESERCIZIO                         ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  METODO 1: Da terminale                                                   ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  javac -d target src/main/java/it/itis/concurrency/modulo01_thread_basics/Esercizio03_ThreadLifecycle.java
+ * ║  java -cp target it.itis.concurrency.modulo01_thread_basics.Esercizio03_ThreadLifecycle
+ * ║                                                                           ║
+ * ║  METODO 2: Con Maven                                                      ║
+ * ║  ─────────────────────────────────────────────────────────────────────    ║
+ * ║  mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo01_thread_basics.Esercizio03_ThreadLifecycle"
+ * ║                                                                           ║
+ * ║  METODO 3: Da IDE - Clicca ▶ accanto al metodo main                      ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                          COSA DEVI FARE (STEPS)                           ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  STEP 1: Studia il diagramma degli stati del thread nella teoria         ║
+ * ║                                                                           ║
+ * ║  STEP 2: Completa ThreadStateObserver (3A) - Osserva stati del thread    ║
+ * ║          → Implementa il loop che monitora getState()                     ║
+ * ║                                                                           ║
+ * ║  STEP 3: Completa ThreadControllabile (3B) - Pausa e riprendi            ║
+ * ║          → Usa wait() per mettere in pausa                                ║
+ * ║          → Usa notify() per riprendere                                    ║
+ * ║                                                                           ║
+ * ║  STEP 4: DimostraStati (3C) è già implementato - osserva gli stati       ║
+ * ║                                                                           ║
+ * ║  STEP 5: Esegui il main e verifica di vedere le transizioni di stato     ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║                           COME VERIFICARE                                 ║
+ * ╠═══════════════════════════════════════════════════════════════════════════╣
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3A CORRETTO se:                                              ║
+ * ║    - Vedi transizioni tipo: RUNNABLE -> TIMED_WAITING -> ...             ║
+ * ║    - Termina con TERMINATED                                               ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3B CORRETTO se:                                              ║
+ * ║    - Il thread si mette in pausa (stato WAITING)                          ║
+ * ║    - Il thread riprende dopo riprendi()                                   ║
+ * ║    - Il thread termina dopo termina()                                     ║
+ * ║                                                                           ║
+ * ║  ✓ Esercizio 3C: Osserva i vari stati durante l'esecuzione               ║
+ * ║    - TIMED_WAITING durante sleep()                                        ║
+ * ║    - BLOCKED mentre aspetta il lock                                       ║
+ * ║    - WAITING durante join()                                               ║
+ * ║                                                                           ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Comprendere gli stati di un thread e le transizioni tra di essi.
  *

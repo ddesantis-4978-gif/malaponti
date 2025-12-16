@@ -8,6 +8,12 @@ import java.util.*;
  * MODULO 4 - ESERCIZIO 2: RecursiveTask Avanzato
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio02_RecursiveTaskAvanzato"
+ * ║  STEPS: 1) Implementa MergeSort parallelo  2) Implementa ricerca parallela
+ * ║  VERIFICA: ✓ Array ordinato correttamente  ✓ Elemento trovato in parallelo
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Applicare Fork/Join a problemi più complessi.
  *

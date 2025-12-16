@@ -8,6 +8,12 @@ import java.util.concurrent.locks.*;
  * MODULO 6 - ESERCIZIO 2: Il Problema dei Filosofi a Cena
  * ============================================================================
  *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║  ESECUZIONE: Da IDE (▶) o mvn exec:java -Dexec.mainClass="...Esercizio02_FilosofiCena"
+ * ║  STEPS: 1) Osserva deadlock nella versione naive  2) Implementa soluzione con ordinamento
+ * ║  VERIFICA: ✓ Tutti i filosofi mangiano  ✓ Nessun deadlock  ✓ Nessuna starvation
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
  * OBIETTIVO:
  * Risolvere il classico problema dei filosofi evitando deadlock e starvation.
  *
