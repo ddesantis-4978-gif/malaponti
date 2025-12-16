@@ -8,6 +8,13 @@ import java.util.List;
  * MODULO 1 - ESERCIZIO 4: Join e Coordinazione Thread
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02, Esercizio03                │
+ * │ • Conoscere: start(), Thread.sleep(), stati del thread                  │
+ * │ • Conoscere: synchronized, wait(), notify()                             │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere come coordinare l'esecuzione di più thread usando join().
  *
@@ -42,6 +49,38 @@ import java.util.List;
  *    for (Thread t : threads) t.start();
  *    for (Thread t : threads) t.join();  // Aspetta tutti
  *    ```
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 4A: Somma Parallela ===                              │
+ * │ Somma calcolata: 500500                                                 │
+ * │ Somma attesa: 500500                                                    │
+ * │ Corretto: true                                                          │
+ * │                                                                         │
+ * │ === Test Esercizio 4B: Pipeline ===                                     │
+ * │ Risultato pipeline: 400 (atteso: 400)                                   │
+ * │ (Calcolo: 5 * 2 = 10, poi 10 + 10 = 20, poi 20² = 400)                 │
+ * │                                                                         │
+ * │ === Test Esercizio 4C: Join con Timeout ===                             │
+ * │ [Task-0] Completato!                                                    │
+ * │ [Task-1] Completato!                                                    │
+ * │ Completati in tempo: 2 su 3                                             │
+ * │ (Task-2 non completa in 500ms perché dura 1000ms)                       │
+ * │                                                                         │
+ * │ === Test Esercizio 4D: Barriera Manuale ===                             │
+ * │ [Worker-0] Ho finito il mio lavoro                                      │
+ * │ [Worker-0] Arrivato alla barriera (1/3)                                 │
+ * │ [Worker-1] Ho finito il mio lavoro                                      │
+ * │ [Worker-1] Arrivato alla barriera (2/3)                                 │
+ * │ [Worker-2] Ho finito il mio lavoro                                      │
+ * │ [Worker-2] Arrivato alla barriera (3/3)                                 │
+ * │ [Worker-2] Superata la barriera!                                        │
+ * │ [Worker-0] Superata la barriera!                                        │
+ * │ [Worker-1] Superata la barriera!                                        │
+ * │ ... (tutti proseguono INSIEME dopo la barriera)                         │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
  *
  * @author Studente
  */

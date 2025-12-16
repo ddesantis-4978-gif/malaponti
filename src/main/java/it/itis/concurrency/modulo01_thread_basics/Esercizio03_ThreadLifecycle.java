@@ -5,6 +5,13 @@ package it.itis.concurrency.modulo01_thread_basics;
  * MODULO 1 - ESERCIZIO 3: Ciclo di Vita del Thread
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02                             │
+ * │ • Conoscere: start(), run(), Thread.sleep(), join()                     │
+ * │ • Conoscere: synchronized, wait(), notify() (introdotti qui)            │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere gli stati di un thread e le transizioni tra di essi.
  *
@@ -47,6 +54,38 @@ package it.itis.concurrency.modulo01_thread_basics;
  *                        ├──synchronized────> BLOCKED─┘
  *                        │
  *                        └──run() ends──> TERMINATED
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 3A: ThreadStateObserver ===                          │
+ * │ Stato iniziale: NEW                                                     │
+ * │ Transizioni osservate: RUNNABLE -> TIMED_WAITING -> RUNNABLE ->         │
+ * │                        TIMED_WAITING -> RUNNABLE -> TERMINATED          │
+ * │                                                                         │
+ * │ === Test Esercizio 3B: ThreadControllabile ===                          │
+ * │ [ThreadControllabile] Iterazione #1                                     │
+ * │ [ThreadControllabile] Iterazione #2                                     │
+ * │ [ThreadControllabile] Iterazione #3                                     │
+ * │ >> Metto in pausa                                                       │
+ * │ Stato dopo pausa: WAITING                                               │
+ * │ >> Riprendo                                                             │
+ * │ [ThreadControllabile] Iterazione #4                                     │
+ * │ [ThreadControllabile] Iterazione #5                                     │
+ * │ >> Termino                                                              │
+ * │ [ThreadControllabile] Terminato dopo 5 iterazioni                       │
+ * │ Iterazioni totali: 5                                                    │
+ * │                                                                         │
+ * │ === Test Esercizio 3C: DimostraStati ===                                │
+ * │ [LockHolder] Ho il lock, lo tengo per 1 secondo                         │
+ * │ [DimostraStati] Entro in sleep (TIMED_WAITING)                          │
+ * │   Stato: TIMED_WAITING | Fase: SLEEP                                    │
+ * │ ...                                                                     │
+ * │   Stato: BLOCKED | Fase: ACQUIRING_LOCK                                 │
+ * │ ...                                                                     │
+ * │   Stato: WAITING | Fase: JOINING                                        │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
  *
  * @author Studente
  */

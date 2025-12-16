@@ -8,6 +8,31 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 3 - ESERCIZIO 2: ThreadPoolExecutor Avanzato
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01_ExecutorService                          │
+ * │ • Conoscere: ExecutorService, submit(), shutdown()                      │
+ * │ • Conoscere: differenza tra i tipi di pool base                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 2A: Custom ThreadFactory ===                         │
+ * │ [MyPool-Worker-1] Task eseguito                                         │
+ * │ [MyPool-Worker-2] Task eseguito  <-- nomi personalizzati!              │
+ * │                                                                         │
+ * │ === Test Esercizio 2B: Pool Configurato ===                             │
+ * │ Core: 2, Max: 5, Queue: 10                                              │
+ * │ Task accettati: 15 (2 in esecuzione + 10 in coda + 3 extra thread)     │
+ * │ Task rifiutato! (RejectedExecutionException o policy alternativa)       │
+ * │                                                                         │
+ * │ === Test Esercizio 2C: RejectionPolicy ===                              │
+ * │ CallerRunsPolicy: task eseguito nel thread main                         │
+ * │ DiscardPolicy: task scartato silenziosamente                            │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Configurare ThreadPoolExecutor per casi d'uso specifici.
  *

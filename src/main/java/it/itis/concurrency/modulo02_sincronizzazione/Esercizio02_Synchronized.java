@@ -5,6 +5,32 @@ package it.itis.concurrency.modulo02_sincronizzazione;
  * MODULO 2 - ESERCIZIO 2: La Parola Chiave synchronized
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01_RaceCondition                            │
+ * │ • Conoscere: cosa sono le race condition e perché sono pericolose       │
+ * │ • Conoscere: Thread Basics (start, join, sleep)                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 2A: Contatore Sicuro ===                             │
+ * │ Valore atteso: 20000                                                    │
+ * │ Valore ottenuto: 20000  <-- SEMPRE corretto ora!                        │
+ * │ Test PASSATO!                                                           │
+ * │                                                                         │
+ * │ === Test Esercizio 2B: Conto Bancario Sicuro ===                        │
+ * │ Saldo iniziale: 1000.0                                                  │
+ * │ Saldo finale: 1000.0  <-- MAI negativo, operazioni atomiche            │
+ * │ Test PASSATO!                                                           │
+ * │                                                                         │
+ * │ === Test Esercizio 2C: Monitor Diversi ===                              │
+ * │ Thread 1 su monitor A - Thread 2 su monitor B: PARALLELI               │
+ * │ Thread 3 su monitor A: ASPETTA Thread 1                                 │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Imparare a usare synchronized per prevenire race condition.
  *

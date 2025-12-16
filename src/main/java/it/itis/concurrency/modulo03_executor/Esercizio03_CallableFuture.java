@@ -8,6 +8,34 @@ import java.util.concurrent.*;
  * MODULO 3 - ESERCIZIO 3: Callable, Future e InvokeAll/InvokeAny
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02                             │
+ * │ • Conoscere: ExecutorService, submit(), shutdown()                      │
+ * │ • Conoscere: Runnable (ora impariamo Callable per avere risultati)      │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 3A: Callable Base ===                                │
+ * │ Somma 1-100: 5050                                                       │
+ * │ Fattoriale 10: 3628800                                                  │
+ * │                                                                         │
+ * │ === Test Esercizio 3B: Future.get() con Timeout ===                     │
+ * │ Task veloce: risultato ottenuto!                                        │
+ * │ Task lento: TimeoutException! (non ha finito in 500ms)                  │
+ * │                                                                         │
+ * │ === Test Esercizio 3C: invokeAll ===                                    │
+ * │ Tutti i 5 task completati simultaneamente                               │
+ * │ Risultati: [100, 200, 300, 400, 500]                                    │
+ * │                                                                         │
+ * │ === Test Esercizio 3D: invokeAny ===                                    │
+ * │ Primo risultato disponibile: X (il più veloce vince!)                   │
+ * │ Gli altri task vengono cancellati                                       │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Padroneggiare Callable per task con risultato e Future per gestire
  * il risultato asincrono.

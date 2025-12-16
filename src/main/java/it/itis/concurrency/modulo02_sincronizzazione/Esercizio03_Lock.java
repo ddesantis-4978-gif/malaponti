@@ -12,6 +12,37 @@ import java.util.concurrent.TimeUnit;
  * MODULO 2 - ESERCIZIO 3: Lock Espliciti (java.util.concurrent.locks)
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02                             │
+ * │ • Conoscere: synchronized, monitor, mutua esclusione                    │
+ * │ • Sapere quando synchronized non è sufficiente                          │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 3A: Contatore con ReentrantLock ===                  │
+ * │ Valore finale: 20000 (corretto!)                                        │
+ * │                                                                         │
+ * │ === Test Esercizio 3B: tryLock con Timeout ===                          │
+ * │ [Thread-1] Lock acquisito!                                              │
+ * │ [Thread-2] Timeout! Non riesco ad acquisire il lock in 200ms           │
+ * │ [Thread-1] Lock rilasciato                                              │
+ * │                                                                         │
+ * │ === Test Esercizio 3C: ReadWriteLock ===                                │
+ * │ [Reader-1] Legge: 0                                                     │
+ * │ [Reader-2] Legge: 0   <-- letture PARALLELE!                           │
+ * │ [Writer-1] Scrive: 1  <-- scrittura ESCLUSIVA                          │
+ * │ [Reader-3] Legge: 1                                                     │
+ * │                                                                         │
+ * │ === Test Esercizio 3D: Condition ===                                    │
+ * │ [Consumer] In attesa di dati...                                         │
+ * │ [Producer] Produco dato                                                 │
+ * │ [Consumer] Ricevuto: DATO_PRODOTTO                                      │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere quando e come usare Lock espliciti invece di synchronized.
  *

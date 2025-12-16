@@ -10,6 +10,34 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 3 - ESERCIZIO 4: ScheduledExecutorService
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02, Esercizio03                │
+ * │ • Conoscere: ExecutorService, Callable, Future                          │
+ * │ • Ultimo esercizio del Modulo 3 - prerequisito per Modulo 4             │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 4A: schedule() con Delay ===                         │
+ * │ [14:30:00.000] Task schedulato per esecuzione tra 2 secondi             │
+ * │ [14:30:02.005] Task eseguito!  <-- circa 2 secondi dopo                │
+ * │                                                                         │
+ * │ === Test Esercizio 4B: scheduleAtFixedRate ===                          │
+ * │ [14:30:05.000] Esecuzione #1                                            │
+ * │ [14:30:06.000] Esecuzione #2  <-- ogni 1 secondo                       │
+ * │ [14:30:07.000] Esecuzione #3                                            │
+ * │ ...                                                                     │
+ * │                                                                         │
+ * │ === Test Esercizio 4C: scheduleWithFixedDelay ===                       │
+ * │ [14:30:10.000] Inizio task (dura 300ms)                                 │
+ * │ [14:30:10.300] Fine task                                                │
+ * │ [14:30:11.300] Inizio task  <-- 1 sec DOPO la fine del precedente      │
+ * │ ...                                                                     │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Imparare a schedulare task per esecuzione ritardata o periodica.
  *

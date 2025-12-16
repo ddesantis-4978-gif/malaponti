@@ -8,6 +8,33 @@ import java.util.function.*;
  * MODULO 5 - ESERCIZIO 1: CompletableFuture Basics
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Moduli 1-4 (Thread, Sync, Executor, Fork/Join)       │
+ * │ • Conoscere: Future, Callable, lambda expressions                       │
+ * │ • Conoscere: functional interfaces (Supplier, Function, Consumer)       │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: Creazione Base ===                               │
+ * │ supplyAsync risultato: "Hello from async!"                              │
+ * │ completedFuture risultato: 42                                           │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: thenApply (trasformazione) ===                   │
+ * │ "hello" -> "HELLO" -> "HELLO!!!"                                        │
+ * │ Risultato finale: "HELLO!!!"                                            │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: thenCompose (flatMap) ===                        │
+ * │ getUserId() -> getUserName(id) -> "User: Mario"                         │
+ * │                                                                         │
+ * │ === Test Esercizio 1D: thenAccept e thenRun ===                         │
+ * │ thenAccept: stampa risultato                                            │
+ * │ thenRun: esegue azione finale                                           │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Padroneggiare CompletableFuture per programmazione asincrona moderna.
  *

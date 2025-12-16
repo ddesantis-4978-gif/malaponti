@@ -5,6 +5,12 @@ package it.itis.concurrency.modulo01_thread_basics;
  * MODULO 1 - ESERCIZIO 1: Creazione di Thread
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Conoscenza base di Java (classi, ereditarietà, metodi)                │
+ * │ • Nessun esercizio precedente richiesto (questo è il primo!)            │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere come creare thread in Java estendendo la classe Thread.
  *
@@ -21,6 +27,31 @@ package it.itis.concurrency.modulo01_thread_basics;
  * IMPORTANTE:
  * - start() crea un nuovo thread e poi chiama run()
  * - Chiamare run() direttamente NON crea un nuovo thread!
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: ContatoreThread ===                              │
+ * │ [ContatoreTh] Conteggio: 1                                              │
+ * │ [ContatoreTh] Conteggio: 2                                              │
+ * │ [ContatoreTh] Conteggio: 3                                              │
+ * │ [ContatoreTh] Conteggio: 4                                              │
+ * │ [ContatoreTh] Conteggio: 5                                              │
+ * │ [ContatoreTh] Completato!                                               │
+ * │ Conteggio finale: 5                                                     │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: CalcolatoreThread ===                            │
+ * │ Somma 1-100: 5050                                                       │
+ * │ Atteso: 5050                                                            │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: IdentificatoreThread ===                         │
+ * │ [Alfa-21] Esecuzione #1                                                 │
+ * │ [Beta-22] Esecuzione #1                                                 │
+ * │ [Alfa-21] Esecuzione #2                                                 │
+ * │ [Beta-22] Esecuzione #2                                                 │
+ * │ ... (ordine può variare - i thread sono concorrenti!)                   │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
  *
  * CONSEGNA:
  * Completa le classi TODO per creare thread che eseguono operazioni specifiche.

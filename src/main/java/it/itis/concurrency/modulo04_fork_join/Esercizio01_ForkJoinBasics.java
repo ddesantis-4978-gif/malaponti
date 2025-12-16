@@ -8,6 +8,32 @@ import java.util.Arrays;
  * MODULO 4 - ESERCIZIO 1: Fork/Join Framework Basics
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Moduli 1, 2, 3 (Thread, Sync, Executor)              │
+ * │ • Conoscere: ExecutorService, Callable, Future                          │
+ * │ • Conoscere: ricorsione e algoritmi divide-et-impera                    │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: RecursiveTask - Somma Array ===                  │
+ * │ Somma sequenziale: 500500 (tempo: 5ms)                                  │
+ * │ Somma parallela:   500500 (tempo: 2ms)                                  │
+ * │ Speedup: 2.5x con 4 core                                                │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: RecursiveAction - Trasforma Array ===            │
+ * │ Array originale: [1, 2, 3, 4, 5, ...]                                   │
+ * │ Array trasformato: [2, 4, 6, 8, 10, ...] (ogni elemento * 2)            │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: Soglia Ottimale ===                              │
+ * │ Soglia 100: tempo 15ms                                                  │
+ * │ Soglia 1000: tempo 8ms   <-- ottimale per questo caso                  │
+ * │ Soglia 10000: tempo 12ms                                                │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere il Fork/Join Framework per computazioni divide-et-impera.
  *

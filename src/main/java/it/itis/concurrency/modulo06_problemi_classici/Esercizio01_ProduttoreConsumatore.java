@@ -8,6 +8,32 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 6 - ESERCIZIO 1: Produttore-Consumatore
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Moduli 1-5                                           │
+ * │ • Conoscere: synchronized, wait/notify, Lock, Condition                 │
+ * │ • Conoscere: BlockingQueue (introdotta nel Modulo 3)                    │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: wait/notify classico ===                         │
+ * │ [Producer] Prodotto: item-1                                             │
+ * │ [Producer] Prodotto: item-2                                             │
+ * │ [Producer] Buffer pieno, attendo...                                     │
+ * │ [Consumer] Consumato: item-1                                            │
+ * │ [Producer] Prodotto: item-3                                             │
+ * │ [Consumer] Consumato: item-2                                            │
+ * │ ...                                                                     │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: BlockingQueue (CONSIGLIATO) ===                  │
+ * │ [Producer] put: item-1                                                  │
+ * │ [Consumer] take: item-1                                                 │
+ * │ ...molto più semplice!                                                  │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Implementare il classico problema Produttore-Consumatore con varie tecniche.
  *

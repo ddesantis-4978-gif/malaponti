@@ -9,6 +9,37 @@ import java.util.concurrent.atomic.AtomicInteger;
  * MODULO 7 - ESERCIZIO 1: Collezioni Concorrenti
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Moduli 1-6                                           │
+ * │ • Conoscere: HashMap, ArrayList (versioni non thread-safe)              │
+ * │ • Conoscere: race condition e perché serve sincronizzazione             │
+ * │ • Questo è il MODULO FINALE del corso!                                  │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: HashMap vs ConcurrentHashMap ===                 │
+ * │ HashMap con 4 thread: ConcurrentModificationException! (o dati corrotti)│
+ * │ ConcurrentHashMap con 4 thread: OK! Tutti i dati corretti              │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: Operazioni Atomiche ===                          │
+ * │ putIfAbsent: inserito solo se chiave assente                            │
+ * │ computeIfAbsent: calcola valore lazy                                    │
+ * │ merge: combina valori atomicamente                                      │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: CopyOnWriteArrayList ===                         │
+ * │ Iterazione sicura anche durante modifiche!                              │
+ * │ Nessun ConcurrentModificationException                                  │
+ * │                                                                         │
+ * │ === Test Esercizio 1D: BlockingQueue ===                                │
+ * │ ArrayBlockingQueue: capacità fissa, FIFO                                │
+ * │ PriorityBlockingQueue: ordinata per priorità                            │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * │ 🎉 CONGRATULAZIONI! Hai completato il corso sulla concorrenza!          │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Padroneggiare le collezioni thread-safe di java.util.concurrent.
  *

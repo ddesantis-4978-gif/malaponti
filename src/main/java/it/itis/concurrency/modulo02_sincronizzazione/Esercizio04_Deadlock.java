@@ -9,6 +9,37 @@ import java.util.concurrent.TimeUnit;
  * MODULO 2 - ESERCIZIO 4: Deadlock
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01, Esercizio02, Esercizio03                │
+ * │ • Conoscere: synchronized, Lock, tryLock()                              │
+ * │ • Conoscere: perché serve la sincronizzazione                           │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 4A: Deadlock Intenzionale ===                        │
+ * │ ATTENZIONE: Questo test causerà un DEADLOCK!                            │
+ * │ [Thread-A] Ho acquisito risorsa1                                        │
+ * │ [Thread-B] Ho acquisito risorsa2                                        │
+ * │ [Thread-A] Provo ad acquisire risorsa2...                               │
+ * │ [Thread-B] Provo ad acquisire risorsa1...                               │
+ * │ ... (BLOCCATO - devi interrompere manualmente con Ctrl+C)               │
+ * │                                                                         │
+ * │ === Test Esercizio 4B: Prevenzione con Ordinamento ===                  │
+ * │ [Thread-A] Acquisisco lock in ordine: 1 poi 2                           │
+ * │ [Thread-B] Acquisisco lock in ordine: 1 poi 2                           │
+ * │ NESSUN DEADLOCK - tutti completano!                                     │
+ * │                                                                         │
+ * │ === Test Esercizio 4C: Prevenzione con tryLock ===                      │
+ * │ [Thread-A] Lock acquisiti con successo                                  │
+ * │ [Thread-B] tryLock fallito, riprovo...                                  │
+ * │ [Thread-B] Lock acquisiti con successo                                  │
+ * │ NESSUN DEADLOCK - tutti completano!                                     │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere cosa sono i deadlock, come si verificano e come prevenirli.
  *

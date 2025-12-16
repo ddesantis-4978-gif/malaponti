@@ -9,6 +9,35 @@ import java.util.List;
  * MODULO 3 - ESERCIZIO 1: ExecutorService Basics
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Modulo 1 (Thread Basics) e Modulo 2 (Sincronizzazione)│
+ * │ • Conoscere: Thread, Runnable, start(), join()                          │
+ * │ • Questo è il primo esercizio del Modulo 3                              │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: FixedThreadPool ===                              │
+ * │ [pool-1-thread-1] Task 0 completato                                     │
+ * │ [pool-1-thread-2] Task 1 completato                                     │
+ * │ [pool-1-thread-3] Task 2 completato                                     │
+ * │ [pool-1-thread-1] Task 3 completato  <-- thread RIUTILIZZATO!          │
+ * │ ...                                                                     │
+ * │ Tutti i 10 task completati con solo 3 thread!                           │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: SingleThreadExecutor ===                         │
+ * │ [pool-2-thread-1] Task 0                                                │
+ * │ [pool-2-thread-1] Task 1  <-- sempre lo STESSO thread                  │
+ * │ [pool-2-thread-1] Task 2                                                │
+ * │ Ordine garantito: task eseguiti in sequenza!                            │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: CachedThreadPool ===                             │
+ * │ Thread creati dinamicamente in base al carico                           │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere ExecutorService e perché è preferibile a gestire Thread manualmente.
  *

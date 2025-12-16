@@ -5,6 +5,31 @@ package it.itis.concurrency.modulo02_sincronizzazione;
  * MODULO 2 - ESERCIZIO 1: Race Condition
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: TUTTO il Modulo 1 (Thread Basics)                    │
+ * │ • Conoscere: creazione thread, start(), join()                          │
+ * │ • Questo è il primo esercizio del Modulo 2                              │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 1A: Race Condition su Contatore ===                  │
+ * │ Valore atteso: 20000 (2 thread x 10000 incrementi)                      │
+ * │ Valore ottenuto: 17423   <-- DIVERSO ogni volta! (race condition)       │
+ * │ Differenza: 2577 incrementi persi!                                      │
+ * │                                                                         │
+ * │ === Test Esercizio 1B: Race Condition su Check-Then-Act ===             │
+ * │ Inizializzazioni multiple rilevate: true                                │
+ * │ (dovrebbe essere una sola!)                                             │
+ * │                                                                         │
+ * │ === Test Esercizio 1C: Race Condition su Read-Modify-Write ===          │
+ * │ Saldo finale conto: -234.56  <-- NEGATIVO! Impossibile in teoria!       │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * │ NOTA: I valori variano ad ogni esecuzione - questo È il problema!       │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere cosa sono le race condition e perché sono pericolose.
  *

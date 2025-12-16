@@ -5,6 +5,13 @@ package it.itis.concurrency.modulo01_thread_basics;
  * MODULO 1 - ESERCIZIO 2: Interfaccia Runnable
  * ============================================================================
  *
+ * PREREQUISITI:
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ • Aver completato: Esercizio01_CreazioneThread                          │
+ * │ • Conoscere: come creare e avviare un Thread                            │
+ * │ • Conoscere: interfacce Java e lambda expressions                       │
+ * └─────────────────────────────────────────────────────────────────────────┘
+ *
  * OBIETTIVO:
  * Comprendere come creare thread implementando l'interfaccia Runnable.
  *
@@ -29,6 +36,38 @@ package it.itis.concurrency.modulo01_thread_basics;
  *     // codice da eseguire
  * });
  * ```
+ *
+ * OUTPUT ATTESO (quando esegui il main):
+ * ┌─────────────────────────────────────────────────────────────────────────┐
+ * │ === Test Esercizio 2A: StampatoreRunnable ===                           │
+ * │ [Stampatore-1] #1: Hello World                                          │
+ * │ [Stampatore-1] #2: Hello World                                          │
+ * │ [Stampatore-1] #3: Hello World                                          │
+ * │ Esecuzioni completate: 3                                                │
+ * │                                                                         │
+ * │ === Test Esercizio 2B: TrovaMaxRunnable ===                             │
+ * │ Massimo trovato: 9 (atteso: 9)                                          │
+ * │                                                                         │
+ * │ === Test Esercizio 2C: RunnableFactory ===                              │
+ * │ [Salutatore] Ciao, Mario!                                               │
+ * │ [Salutatore] Ciao, Mario!                                               │
+ * │ [Salutatore] Ciao, Mario!                                               │
+ * │                                                                         │
+ * │ --- Countdown ---                                                       │
+ * │ [Countdown] 5...                                                        │
+ * │ [Countdown] 4...                                                        │
+ * │ [Countdown] 3...                                                        │
+ * │ [Countdown] 2...                                                        │
+ * │ [Countdown] 1...                                                        │
+ * │ [Countdown] 0... Via!                                                   │
+ * │                                                                         │
+ * │ === Test Esercizio 2D: Race Condition Demo ===                          │
+ * │ Contatore finale: 17834  (valore casuale, quasi mai 20000!)             │
+ * │ Valore atteso (2 thread x 10000): 20000                                 │
+ * │ NOTA: Se i valori non corrispondono, hai osservato una race condition!  │
+ * │                                                                         │
+ * │ === Tutti i test completati ===                                         │
+ * └─────────────────────────────────────────────────────────────────────────┘
  *
  * CONSEGNA:
  * Implementa i Runnable richiesti e comprendi la differenza con Thread.
