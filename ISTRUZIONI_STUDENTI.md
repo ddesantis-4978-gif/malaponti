@@ -109,22 +109,82 @@ Segui i moduli in ordine:
 
 ---
 
-## STEP 4: Consegna su Google Classroom
+## STEP 4: Dimostra il Funzionamento
 
-Quando hai completato gli esercizi richiesti:
+Per ogni esercizio completato, devi fornire una **prova di funzionamento**.
 
-### 1. Prepara i File
+### Opzione A: Screenshot dell'Output (Consigliata)
 
-Crea una cartella con i file completati:
+1. Esegui il programma
+2. Cattura lo screenshot della console con l'output:
+   - **Windows**: `Win + Shift + S` → seleziona l'area
+   - **Mac**: `Cmd + Shift + 4` → seleziona l'area
+   - **Linux**: `Print Screen` o usa `gnome-screenshot`
+3. Salva l'immagine come `Esercizio01_output.png`
+
+**Esempio di screenshot corretto:**
+```
+┌─────────────────────────────────────────────────────────┐
+│  Console Output                                         │
+├─────────────────────────────────────────────────────────┤
+│  > Esercizio01_CreazioneThread                         │
+│  Thread principale: main                                │
+│  Thread secondario avviato: Thread-0                   │
+│  Conteggio: 1                                          │
+│  Conteggio: 2                                          │
+│  Conteggio: 3                                          │
+│  Thread secondario terminato                           │
+│  Conteggio finale: 3                                   │
+│                                                        │
+│  Process finished with exit code 0                     │
+└─────────────────────────────────────────────────────────┘
+```
+
+### Opzione B: Copia dell'Output Testuale
+
+1. Esegui il programma
+2. Seleziona tutto l'output nella console (`Ctrl+A`)
+3. Copia (`Ctrl+C`)
+4. Incolla in un file `Esercizio01_output.txt`
+
+### Opzione C: Video Breve (per esercizi complessi)
+
+Per gli esercizi della Settimana 4 (Problemi Classici), puoi registrare un breve video (30-60 secondi):
+
+1. Registra lo schermo mentre esegui il programma
+2. Mostra l'output che dimostra il corretto funzionamento
+3. Salva come `Esercizio22_demo.mp4`
+
+**Strumenti gratuiti per registrare:**
+- **Windows**: Xbox Game Bar (`Win + G`)
+- **Mac**: QuickTime Player → File → Nuova registrazione schermo
+- **Online**: [screencastify.com](https://screencastify.com)
+
+---
+
+## STEP 5: Consegna su Google Classroom
+
+### 1. Prepara la Cartella di Consegna
+
 ```
 consegna_COGNOME_NOME/
-├── modulo01/
-│   ├── Esercizio01_CreazioneThread.java
-│   ├── Esercizio02_Runnable.java
+├── codice/
+│   ├── modulo01/
+│   │   ├── Esercizio01_CreazioneThread.java
+│   │   ├── Esercizio02_Runnable.java
+│   │   └── ...
+│   ├── modulo02/
+│   │   └── ...
 │   └── ...
-├── modulo02/
-│   └── ...
-└── ...
+│
+└── prove_funzionamento/
+    ├── modulo01/
+    │   ├── Esercizio01_output.png
+    │   ├── Esercizio02_output.png
+    │   └── ...
+    ├── modulo02/
+    │   └── ...
+    └── ...
 ```
 
 ### 2. Crea un File ZIP
@@ -141,6 +201,19 @@ consegna_COGNOME_NOME/
 4. Clicca "Aggiungi" → "File"
 5. Carica il file ZIP
 6. Clicca "Consegna"
+
+### Checklist Pre-Consegna
+
+Prima di consegnare, verifica:
+
+```
+[ ] Tutti i file .java richiesti sono presenti
+[ ] Ogni esercizio ha la sua prova di funzionamento (screenshot/txt/video)
+[ ] I TODO nel codice sono stati completati (non devono esserci più)
+[ ] Il codice compila senza errori
+[ ] La cartella è organizzata come indicato sopra
+[ ] Il file ZIP non supera i 50MB
+```
 
 ---
 
