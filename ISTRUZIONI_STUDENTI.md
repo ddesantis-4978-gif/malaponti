@@ -76,22 +76,126 @@ esercitazione-concorrenza-java/
 └── docs/teoria/                      ← Documentazione teorica
 ```
 
-### Come Svolgere un Esercizio
+### Come Usare lo Scaffolding
 
-1. **Apri il file** dell'esercizio (es. `Esercizio01_CreazioneThread.java`)
+Ogni file di esercizio ha una struttura precisa. Ecco come leggerla e usarla:
 
-2. **Leggi le istruzioni** nel commento all'inizio:
-   - `OBIETTIVO` - Cosa devi imparare
-   - `COSA DEVI FARE` - Passi da seguire
-   - `COME VERIFICARE` - Come capire se è corretto
+#### 1. INTESTAZIONE DEL FILE
 
-3. **Cerca i TODO** nel codice - sono i punti dove devi scrivere
+All'inizio di ogni file trovi un commento con tutte le informazioni:
 
-4. **Implementa** il codice richiesto
+```
+╔═══════════════════════════════════════════════════════════════╗
+║  PREREQUISITI         → Cosa devi già sapere                  ║
+║  COME ESEGUIRE        → 3 metodi per eseguire il programma    ║
+║  COSA DEVI FARE       → Steps numerati da seguire             ║
+║  COME VERIFICARE      → Criteri per capire se è corretto      ║
+║  TEORIA               → Spiegazione del concetto              ║
+║  OUTPUT ATTESO        → Esempio di output corretto            ║
+╚═══════════════════════════════════════════════════════════════╝
+```
 
-5. **Esegui** il programma:
-   - IntelliJ/VS Code: clicca ▶ accanto al metodo `main`
-   - Terminale: `javac NomeFile.java && java NomeFile`
+**Leggi SEMPRE queste sezioni prima di iniziare a scrivere codice!**
+
+#### 2. TROVARE DOVE SCRIVERE
+
+Nel codice, cerca questi marcatori:
+
+```java
+// TODO: Descrizione di cosa devi fare
+// 1. Prima istruzione
+// 2. Seconda istruzione
+// 3. Terza istruzione
+
+// --- SCRIVI IL TUO CODICE QUI ---
+
+        ← Il tuo codice va QUI, tra i due marcatori
+
+// --- FINE CODICE ---
+```
+
+**IMPORTANTE:**
+- Scrivi SOLO tra `SCRIVI IL TUO CODICE QUI` e `FINE CODICE`
+- NON modificare il codice fuori da questi blocchi
+- Segui le istruzioni numerate nel TODO
+
+#### 3. USARE I METODI HELPER
+
+Ogni esercizio fornisce metodi già pronti per aiutarti:
+
+```java
+// Metodi helper già forniti - USALI!
+protected void stampaConteggio(int n) { ... }
+protected void stampaMessaggio(String msg) { ... }
+public int getConteggioAttuale() { ... }
+```
+
+**Non riscrivere questi metodi** - sono già implementati, devi solo chiamarli.
+
+#### 4. ESEMPIO PRATICO
+
+Ecco un TODO e come completarlo:
+
+```java
+// TODO: Implementa il ciclo di conteggio
+// 1. Usa un ciclo for da 1 a maxConteggio
+// 2. Per ogni iterazione:
+//    a. Stampa il numero corrente usando stampaConteggio()
+//    b. Aggiorna conteggioAttuale
+//    c. Usa Thread.sleep(delayMs) per attendere
+// 3. Alla fine stampa "Completato!" usando stampaMessaggio()
+
+// --- SCRIVI IL TUO CODICE QUI ---
+
+for (int i = 1; i <= maxConteggio; i++) {
+    stampaConteggio(i);
+    conteggioAttuale = i;
+    try {
+        Thread.sleep(delayMs);
+    } catch (InterruptedException e) {
+        e.printStackTrace();
+    }
+}
+stampaMessaggio("Completato!");
+
+// --- FINE CODICE ---
+```
+
+#### 5. VERIFICARE L'OUTPUT
+
+Confronta il tuo output con la sezione `OUTPUT ATTESO`:
+
+```
+OUTPUT ATTESO:
+┌─────────────────────────────────────────────────────────────┐
+│ [ContatoreTh] Conteggio: 1                                  │
+│ [ContatoreTh] Conteggio: 2                                  │
+│ ...                                                         │
+│ [ContatoreTh] Completato!                                   │
+│ Conteggio finale: 5                                         │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Nota:** Con i thread, l'ordine delle righe può variare. È normale!
+
+#### 6. ESEGUIRE IL PROGRAMMA
+
+**Da IDE (consigliato):**
+- Clicca ▶ accanto a `public static void main`
+
+**Da terminale:**
+```bash
+# Compila
+javac -d target src/main/java/it/itis/concurrency/modulo01_thread_basics/Esercizio01_CreazioneThread.java
+
+# Esegui
+java -cp target it.itis.concurrency.modulo01_thread_basics.Esercizio01_CreazioneThread
+```
+
+**Con Maven:**
+```bash
+mvn compile exec:java -Dexec.mainClass="it.itis.concurrency.modulo01_thread_basics.Esercizio01_CreazioneThread"
+```
 
 ### Ordine Consigliato
 
