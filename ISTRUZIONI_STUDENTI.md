@@ -341,16 +341,132 @@ Prima di consegnare, verifica:
 ║                                                                           ║
 ║  ⚠  ATTENZIONE: Potresti essere INTERROGATO sul codice consegnato        ║
 ║                                                                           ║
-║  Domande tipiche:                                                         ║
-║  • "Perché hai usato synchronized qui?"                                   ║
-║  • "Cosa succede se rimuovo questo lock?"                                 ║
-║  • "Spiega il flusso di esecuzione di questo metodo"                     ║
-║  • "Quali thread sono in esecuzione a questo punto?"                     ║
-║  • "Perché hai scelto un FixedThreadPool invece di CachedThreadPool?"    ║
-║                                                                           ║
 ║  Se non sai rispondere → il codice non è considerato tuo                 ║
 ║                                                                           ║
 ╚═══════════════════════════════════════════════════════════════════════════╝
+
+### Esempi di Domande per Verifica Competenze
+
+**MODULO 1 - Thread Basics**
+```
+Q: Che differenza c'è tra chiamare start() e chiamare run() direttamente?
+   → start() crea un nuovo thread, run() esegue nel thread corrente
+
+Q: Se creo 3 thread e li avvio, in che ordine vengono eseguiti?
+   → Non c'è ordine garantito, lo scheduler del SO decide
+
+Q: Cosa fa Thread.join()? Perché è utile?
+   → Blocca il thread corrente finché il thread target non termina
+
+Q: Un thread può essere riavviato dopo che è terminato?
+   → No, un thread può essere avviato una sola volta
+```
+
+**MODULO 2 - Sincronizzazione**
+```
+Q: Cos'è una race condition? Fammi un esempio pratico.
+   → Due thread modificano la stessa variabile contemporaneamente
+
+Q: Che differenza c'è tra synchronized e ReentrantLock?
+   → Lock offre tryLock(), timeout, fairness, multiple conditions
+
+Q: Quali sono le 4 condizioni necessarie per un deadlock?
+   → Mutua esclusione, hold & wait, no preemption, attesa circolare
+
+Q: Se due thread incrementano una variabile int 1000 volte ciascuno,
+   il risultato finale sarà sempre 2000?
+   → No, senza sincronizzazione può essere qualsiasi valore ≤ 2000
+```
+
+**MODULO 3 - Executor**
+```
+Q: Perché usare un ThreadPool invece di creare thread manualmente?
+   → Riuso thread, controllo risorse, gestione coda, performance
+
+Q: Che differenza c'è tra submit() e execute()?
+   → submit() restituisce Future, execute() restituisce void
+
+Q: Quando useresti CachedThreadPool vs FixedThreadPool?
+   → Cached per task brevi e variabili, Fixed per carico prevedibile
+
+Q: Cosa succede se non chiami shutdown() su un ExecutorService?
+   → L'applicazione non termina, i thread del pool restano attivi
+```
+
+**MODULO 4 - Fork/Join**
+```
+Q: Cos'è il work stealing e perché è efficiente?
+   → Thread inattivi "rubano" task dalla coda di altri thread
+
+Q: Quando conviene dividere un task e quando no?
+   → Dividere se il costo di divisione < beneficio parallelismo
+
+Q: Che differenza c'è tra RecursiveTask e RecursiveAction?
+   → RecursiveTask restituisce un valore, RecursiveAction no
+
+Q: Perché si usa una soglia (threshold) nel Fork/Join?
+   → Sotto una certa dimensione, il costo di fork > beneficio
+```
+
+**MODULO 5 - CompletableFuture**
+```
+Q: Che differenza c'è tra thenApply() e thenCompose()?
+   → thenApply: T→U, thenCompose: T→CompletableFuture<U>
+
+Q: Come gestisci un errore in una catena di CompletableFuture?
+   → exceptionally(), handle(), o whenComplete()
+
+Q: Cosa fa allOf()? E anyOf()?
+   → allOf: completa quando tutti completano, anyOf: quando uno completa
+
+Q: Perché CompletableFuture è meglio di Future?
+   → Non bloccante, componibile, gestione errori, callbacks
+```
+
+**MODULO 6 - Problemi Classici**
+```
+Q: Nel Produttore-Consumatore, perché si usa una BlockingQueue?
+   → Gestisce automaticamente attesa quando piena/vuota
+
+Q: Come eviti il deadlock nel problema dei Filosofi?
+   → Ordinamento risorse, limite filosofi, asimmetria
+
+Q: Nel Reader-Writer, perché i lettori possono essere multipli?
+   → Lettura non modifica i dati, nessun conflitto
+
+Q: Cos'è un Semaforo e quando lo useresti?
+   → Limita accessi concorrenti a una risorsa (es. pool connessioni)
+```
+
+**MODULO 7 - Collezioni Concorrenti**
+```
+Q: Perché ConcurrentHashMap è meglio di synchronized HashMap?
+   → Lock per segmenti, non globale; maggiore parallelismo
+
+Q: Quando useresti CopyOnWriteArrayList?
+   → Molte letture, poche scritture (es. lista listener)
+
+Q: Cos'è un'operazione atomica? Perché AtomicInteger è thread-safe?
+   → Operazione indivisibile; usa Compare-And-Swap (CAS)
+
+Q: Che differenza c'è tra volatile e Atomic?
+   → volatile: visibilità; Atomic: visibilità + operazioni atomiche
+```
+
+**DOMANDE TRASVERSALI**
+```
+Q: Mostrami nel tuo codice dove potrebbe verificarsi un problema
+   di concorrenza se rimuovessi la sincronizzazione.
+
+Q: Spiega passo passo cosa succede quando esegui questo metodo
+   con 2 thread contemporaneamente.
+
+Q: Se l'output è diverso ogni volta che esegui, è un bug?
+   → Dipende: se il risultato finale è corretto, è normale
+
+Q: Cosa significa "thread-safe"?
+   → Il codice funziona correttamente con accesso multi-thread
+```
 ```
 
 ### Come Usare l'AI in Modo Efficace
