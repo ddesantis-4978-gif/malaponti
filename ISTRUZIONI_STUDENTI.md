@@ -321,6 +321,63 @@ Prima di consegnare, verifica:
 
 ---
 
+## Uso dell'Intelligenza Artificiale
+
+```
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                        POLICY SULL'USO DELL'AI                            ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  L'uso di strumenti AI (ChatGPT, Claude, Copilot, ecc.) è AMMESSO         ║
+║                                                                           ║
+║  A CONDIZIONE CHE:                                                        ║
+║                                                                           ║
+║  ✓ Sai spiegare OGNI riga di codice che consegni                         ║
+║  ✓ Sai giustificare le scelte progettuali                                ║
+║  ✓ Sai rispondere a domande sul funzionamento                            ║
+║  ✓ Capisci i concetti di concorrenza applicati                           ║
+║                                                                           ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ⚠  ATTENZIONE: Potresti essere INTERROGATO sul codice consegnato        ║
+║                                                                           ║
+║  Domande tipiche:                                                         ║
+║  • "Perché hai usato synchronized qui?"                                   ║
+║  • "Cosa succede se rimuovo questo lock?"                                 ║
+║  • "Spiega il flusso di esecuzione di questo metodo"                     ║
+║  • "Quali thread sono in esecuzione a questo punto?"                     ║
+║  • "Perché hai scelto un FixedThreadPool invece di CachedThreadPool?"    ║
+║                                                                           ║
+║  Se non sai rispondere → il codice non è considerato tuo                 ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+```
+
+### Come Usare l'AI in Modo Efficace
+
+1. **USA l'AI per capire**, non solo per copiare
+2. **Chiedi spiegazioni** del codice generato
+3. **Modifica il codice** per assicurarti di averlo compreso
+4. **Testa varianti** per vedere cosa succede
+5. **Prendi appunti** sui concetti nuovi
+
+### Esempio di Studio Corretto
+
+```
+❌ SBAGLIATO:
+   "Scrivi il codice per l'esercizio 1A" → Copia/Incolla → Consegna
+
+✓ CORRETTO:
+   1. Prova a risolvere da solo
+   2. Se bloccato, chiedi: "Spiega come funziona Thread.sleep()"
+   3. Leggi la spiegazione
+   4. Scrivi il codice tu stesso
+   5. Se non funziona, chiedi: "Perché questo codice dà errore?"
+   6. Correggi e comprendi
+```
+
+---
+
 ## Risoluzione Problemi
 
 ### "java: command not found"
